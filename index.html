@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio of Aldin B. Mangin Jr., a BS Information System student focused on web development, systems analysis, documentation, and practical technology solutions."
+  />
+  <title>Aldin B. Mangin Jr. | Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #0c0b10;
+      --bg-soft: #141018;
+      --panel: #1b1418;
+      --panel-light: #24191d;
+      --red: #e11d2e;
+      --red-dark: #9f1020;
+      --red-soft: #ff4d5f;
+      --cream: #fff2ed;
+      --muted: #cdbdc2;
+      --line: rgba(255, 255, 255, 0.1);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 15% 5%, rgba(225, 29, 46, 0.22), transparent 26rem),
+        radial-gradient(circle at 90% 12%, rgba(255, 77, 95, 0.13), transparent 22rem),
+        var(--bg);
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    section {
+      padding: 92px 0;
+      scroll-margin-top: 110px;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .nav-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 999px;
+      background: rgba(12, 11, 16, 0.86);
+      box-shadow: 0 12px 45px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(16px);
+      pointer-events: auto;
+      animation: dropIn 0.7s ease both;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 6px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--red-soft));
+      color: #ffffff;
+      font-size: 14px;
+      box-shadow: 0 10px 28px rgba(225, 29, 46, 0.36);
+    }
+
+    .nav-toggle {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(225, 29, 46, 0.15);
+      color: #ffffff;
+    }
+
+    .nav-links a.active {
+      background: rgba(225, 29, 46, 0.18);
+      color: #ffffff;
+    }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 5px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      box-shadow: 0 0 18px rgba(255, 77, 95, 0.55);
+    }
+
+    .nav-cta,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(225, 29, 46, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-cta:hover,
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--red-soft);
+      box-shadow: 0 16px 34px rgba(225, 29, 46, 0.34);
+    }
+
+    .menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      place-items: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu-btn:hover {
+      border-color: rgba(255, 77, 95, 0.65);
+      background: rgba(225, 29, 46, 0.16);
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      margin: 4px auto;
+      border-radius: 2px;
+      background: #ffffff;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 148px 0 84px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(310px, 0.92fr);
+      align-items: center;
+      gap: 70px;
+    }
+
+    .hero .eyebrow,
+    .hero h1,
+    .hero-copy,
+    .hero-actions,
+    .quick-stats {
+      animation: fadeUp 0.75s ease both;
+    }
+
+    .hero h1 {
+      animation-delay: 0.08s;
+    }
+
+    .hero-copy {
+      animation-delay: 0.16s;
+    }
+
+    .hero-actions {
+      animation-delay: 0.24s;
+    }
+
+    .quick-stats {
+      animation-delay: 0.32s;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--red);
+    }
+
+    h1 {
+      max-width: 820px;
+      font-size: clamp(44px, 7vw, 82px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    h1 span,
+    .accent {
+      color: var(--red-soft);
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .btn.secondary:hover {
+      border-color: rgba(255, 77, 95, 0.75);
+      background: rgba(225, 29, 46, 0.15);
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 42px;
+      max-width: 650px;
+    }
+
+    .stat {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .stat strong {
+      display: block;
+      color: #ffffff;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .portrait-card {
+      position: relative;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      background:
+        linear-gradient(145deg, rgba(225, 29, 46, 0.16), rgba(255, 255, 255, 0.04)),
+        var(--panel);
+      box-shadow: var(--shadow);
+      animation: floatIn 0.85s ease 0.18s both;
+    }
+
+    .portrait-card::before {
+      content: "";
+      position: absolute;
+      inset: 34px -18px -18px 34px;
+      border: 2px solid rgba(225, 29, 46, 0.5);
+      border-radius: 8px;
+      z-index: -1;
+    }
+
+    .portrait-frame {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 6px;
+      background: var(--panel-light);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .portrait-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 4px 2px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red-soft);
+      box-shadow: 0 0 0 6px rgba(225, 29, 46, 0.16);
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 42px;
+    }
+
+    .section-head.center {
+      margin-right: auto;
+      margin-left: auto;
+      text-align: center;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      margin-bottom: 12px;
+      color: var(--red-soft);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .about {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .info-panel,
+    .content-panel,
+    .project-card,
+    .skill-card,
+    .timeline-card,
+    .contact-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(27, 20, 24, 0.82);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.18);
+    }
+
+    .info-panel,
+    .content-panel {
+      padding: 30px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .info-list li {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .info-list span {
+      color: var(--red-soft);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .info-list strong {
+      color: #ffffff;
+      font-size: 15px;
+      word-break: break-word;
+    }
+
+    .content-panel p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .content-panel p + p {
+      margin-top: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 13px;
+      border: 1px solid rgba(225, 29, 46, 0.35);
+      border-radius: 999px;
+      background: rgba(225, 29, 46, 0.1);
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .skills,
+    .projects {
+      background: var(--bg-soft);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 24px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .skill-card:hover,
+    .project-card:hover,
+    .timeline-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 77, 95, 0.65);
+      box-shadow: 0 24px 60px rgba(225, 29, 46, 0.14);
+    }
+
+    .skill-card h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .skill-card p {
+      min-height: 68px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .meter {
+      height: 10px;
+      margin-top: 20px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #34242a;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--red-dark), var(--red-soft));
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 940px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-visual {
+      width: 100%;
+      min-height: 220px;
+      aspect-ratio: 16 / 9;
+      padding: 22px;
+      display: flex;
+      align-items: flex-end;
+      border: 0;
+      background:
+        linear-gradient(135deg, rgba(225, 29, 46, 0.95), rgba(159, 16, 32, 0.88)),
+        repeating-linear-gradient(135deg, transparent 0 10px, rgba(255, 255, 255, 0.12) 10px 11px);
+      color: #ffffff;
+      cursor: zoom-in;
+      overflow: hidden;
+      position: relative;
+      transition: filter 0.25s ease, transform 0.25s ease;
+    }
+
+    .project-card:hover .project-visual {
+      filter: saturate(1.18);
+      transform: scale(1.02);
+    }
+
+    .project-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0.72;
+      transform: scale(1.01);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .project-card:hover .project-visual img {
+      opacity: 0.86;
+      transform: scale(1.05);
+    }
+
+    .project-visual span {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      min-height: 34px;
+      align-items: center;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(12, 11, 16, 0.6);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border: 1px solid rgba(255, 77, 95, 0.5);
+      border-radius: 999px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .project-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--red-soft);
+      background: rgba(225, 29, 46, 0.16);
+    }
+
+    .preview-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(100vw - 32px, 1040px);
+      max-height: calc(100vh - 32px);
+      margin: 0;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      background: #0c0b10;
+      color: #ffffff;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .preview-modal::backdrop {
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+    }
+
+    .preview-modal img {
+      width: 100%;
+      max-height: calc(100vh - 86px);
+      object-fit: contain;
+      background: #08070a;
+    }
+
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(27, 20, 24, 0.96);
+    }
+
+    .preview-bar strong {
+      font-size: 14px;
+    }
+
+    .preview-close {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 24px;
+      line-height: 1;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .preview-close:hover {
+      border-color: var(--red-soft);
+      background: rgba(225, 29, 46, 0.16);
+    }
+
+    .project-body {
+      padding: 24px;
+    }
+
+    .project-body h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      list-style: none;
+    }
+
+    .project-tags li {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .timeline-card {
+      position: relative;
+      padding: 28px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .timeline-card::before {
+      content: "";
+      display: block;
+      width: 38px;
+      height: 4px;
+      margin-bottom: 24px;
+      border-radius: 4px;
+      background: var(--red);
+    }
+
+    .timeline-card span {
+      color: var(--red-soft);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .timeline-card h3 {
+      margin-top: 8px;
+      font-size: 20px;
+    }
+
+    .timeline-card p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact {
+      padding-bottom: 46px;
+      background:
+        linear-gradient(180deg, rgba(12, 11, 16, 0), rgba(159, 16, 32, 0.12)),
+        var(--bg);
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      padding: 30px;
+    }
+
+    .contact-card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .contact-links a,
+    .contact-links div {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      font-weight: 800;
+      word-break: break-word;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .contact-links a:hover,
+    .contact-links div:hover {
+      transform: translateX(6px);
+      border-color: rgba(255, 77, 95, 0.65);
+      background: rgba(225, 29, 46, 0.12);
+    }
+
+    .contact-links small {
+      color: var(--red-soft);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-form label {
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      margin-top: 7px;
+      padding: 14px 15px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      font: inherit;
+      resize: vertical;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: rgba(255, 77, 95, 0.8);
+      box-shadow: 0 0 0 4px rgba(225, 29, 46, 0.15);
+    }
+
+    .site-footer {
+      padding: 24px 0 34px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-row a {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes dropIn {
+      from {
+        opacity: 0;
+        transform: translateY(-18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-shell {
+        align-items: center;
+        min-height: 68px;
+        border-radius: 999px;
+      }
+
+      .menu-btn {
+        display: grid;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(12, 11, 16, 0.96);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-toggle:checked ~ .nav-links {
+        display: grid;
+      }
+
+      .nav-links a {
+        width: 100%;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .portrait-card {
+        max-width: 520px;
+      }
+
+      .skills-grid,
+      .projects-grid,
+      .timeline-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      section {
+        padding: 72px 0;
+      }
+
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .site-header {
+        top: 10px;
+      }
+
+      .brand {
+        font-size: 16px;
+      }
+
+      .hero {
+        padding-top: 122px;
+      }
+
+      .hero-copy {
+        font-size: 16px;
+      }
+
+      .quick-stats,
+      .skills-grid,
+      .projects-grid,
+      .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-panel,
+      .content-panel,
+      .contact-card {
+        padding: 22px;
+      }
+
+      .info-list li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .portrait-card::before {
+        display: none;
+      }
+
+      .portrait-note,
+      .footer-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .contact-links a,
+      .contact-links div {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-shell">
+        <a class="brand" href="#home" aria-label="Aldin portfolio home">
+          <span class="brand-mark">AM</span>
+          Aldin Mangin
+        </a>
+
+        <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation" />
+        <label class="menu-btn" for="nav-toggle" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+
+        <ul class="nav-links">
+          <li><a class="active" href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a class="nav-cta" href="#contact">Let's Talk</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">BS Information System Student</p>
+            <h1 id="hero-title">Hi, I am <span>Aldin B. Mangin Jr.</span></h1>
+            <p class="hero-copy">
+              I build clean web pages, study information systems, and practice turning
+              ideas into simple, useful digital solutions.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn" href="#projects">View My Work</a>
+              <a class="btn secondary" href="mailto:mangin.aldinjr@dnsc.edu.ph">Email Me</a>
+            </div>
+
+            <div class="quick-stats" aria-label="Portfolio highlights">
+              <div class="stat">
+                <strong>3rd</strong>
+                <span>Year student</span>
+              </div>
+              <div class="stat">
+                <strong>8</strong>
+                <span>Core skills</span>
+              </div>
+              <div class="stat">
+                <strong>100%</strong>
+                <span>Learning mindset</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="portrait-card" aria-label="Aldin profile photo">
+            <div class="portrait-frame">
+              <img src="resources/profile pic/my picture.jpg" alt="Aldin B. Mangin Jr." />
+            </div>
+            <div class="portrait-note">
+              <span class="status-dot">Available for school projects</span>
+              <span>Philippines</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">About Me</span>
+          <h2 id="about-title">A student growing in systems, design, and practical development.</h2>
+          <p>
+            My focus is learning how technology supports people and organizations through
+            better processes, clearer documentation, and usable digital tools.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="info-panel">
+            <ul class="info-list">
+              <li>
+                <span>Name</span>
+                <strong>Aldin B. Mangin Jr.</strong>
+              </li>
+              <li>
+                <span>Course</span>
+                <strong>BS Information System</strong>
+              </li>
+              <li>
+                <span>Email</span>
+                <strong>mangin.aldinjr@dnsc.edu.ph</strong>
+              </li>
+              <li>
+                <span>Phone</span>
+                <strong>0930-305-0544</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div class="content-panel">
+            <p>
+              I am currently developing my foundation in web development, system
+              analysis, documentation, database basics, and user interface design.
+              I enjoy learning by building, improving, and presenting work clearly.
+            </p>
+            <p>
+              As I continue my studies, my goal is to become more confident in creating
+              useful systems that solve real problems for students, communities, and
+              organizations.
+            </p>
+
+            <div class="pill-row" aria-label="Interests">
+              <span class="pill">Web Development</span>
+              <span class="pill">System Analysis</span>
+              <span class="pill">Documentation</span>
+              <span class="pill">UI Design</span>
+              <span class="pill">Database Basics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">Skills</span>
+          <h2 id="skills-title">Capabilities I keep improving.</h2>
+          <p>
+            These areas reflect the skills I practice as an Information System student.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Web Development</h3>
+            <p>Building responsive pages with HTML, CSS, and clean layout structure.</p>
+            <div class="meter" aria-label="Web Development skill level 85 percent"><span style="width: 85%"></span></div>
+          </article>
+
+          <article class="skill-card">
+            <h3>Documentation</h3>
+            <p>Organizing requirements, reports, and project details clearly.</p>
+            <div class="meter" aria-label="Documentation skill level 90 percent"><span style="width: 90%"></span></div>
+          </article>
+
+          <article class="skill-card">
+            <h3>Problem Solving</h3>
+            <p>Breaking down problems and finding practical ways to solve them.</p>
+            <div class="meter" aria-label="Problem Solving skill level 88 percent"><span style="width: 88%"></span></div>
+          </article>
+
+          <article class="skill-card">
+            <h3>System Analysis</h3>
+            <p>Understanding how systems, users, data, and workflows connect.</p>
+            <div class="meter" aria-label="System Analysis skill level 86 percent"><span style="width: 86%"></span></div>
+          </article>
+
+          <article class="skill-card">
+            <h3>UI Design</h3>
+            <p>Designing simple interfaces that are easy to scan and use.</p>
+            <div class="meter" aria-label="UI Design skill level 82 percent"><span style="width: 82%"></span></div>
+          </article>
+
+          <article class="skill-card">
+            <h3>Database Basics</h3>
+            <p>Learning data storage, records, tables, and basic database planning.</p>
+            <div class="meter" aria-label="Database Basics skill level 80 percent"><span style="width: 80%"></span></div>
+          </article>
+
+          <article class="skill-card">
+            <h3>Teamwork</h3>
+            <p>Collaborating with classmates and contributing to shared outputs.</p>
+            <div class="meter" aria-label="Teamwork skill level 92 percent"><span style="width: 92%"></span></div>
+          </article>
+
+          <article class="skill-card">
+            <h3>Continuous Learning</h3>
+            <p>Staying curious and improving through practice and feedback.</p>
+            <div class="meter" aria-label="Continuous Learning skill level 95 percent"><span style="width: 95%"></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Featured Work</span>
+          <h2 id="projects-title">My current projects.</h2>
+          <p>
+            These are the current project screens I am building and improving as
+            I practice layout, interface design, and responsive web development.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <button
+              class="project-visual"
+              type="button"
+              data-preview-src="resources/projects/cupcake house.jpg"
+              data-preview-title="Cupcake House Website"
+              aria-label="Preview Cupcake House Website image in full screen"
+            >
+              <img src="resources/projects/cupcake house.jpg" alt="Preview of Cupcake House website project" />
+              <span>Click to Preview</span>
+            </button>
+            <div class="project-body">
+              <h3>Cupcake House Website</h3>
+              <p>
+                A sweet-themed website concept focused on clean presentation,
+                visual appeal, and simple product-style layout.
+              </p>
+              <ul class="project-tags">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Web Design</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <button
+              class="project-visual"
+              type="button"
+              data-preview-src="resources/projects/login page.jpg"
+              data-preview-title="Login Page Interface"
+              aria-label="Preview Login Page Interface image in full screen"
+            >
+              <img src="resources/projects/login page.jpg" alt="Preview of login page interface project" />
+              <span>Click to Preview</span>
+            </button>
+            <div class="project-body">
+              <h3>Login Page Interface</h3>
+              <p>
+                A login screen practice project for improving form layout,
+                spacing, contrast, and user interface structure.
+              </p>
+              <ul class="project-tags">
+                <li>UI Design</li>
+                <li>Forms</li>
+                <li>Frontend</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="preview-modal" aria-label="Featured work preview">
+      <div class="preview-bar">
+        <strong>Featured Work Preview</strong>
+        <button class="preview-close" type="button" aria-label="Close preview">&times;</button>
+      </div>
+      <img src="" alt="" />
+    </dialog>
+
+    <section class="education" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-kicker">Education</span>
+          <h2 id="education-title">Academic background and direction.</h2>
+          <p>
+            I am building my technical and analytical foundation through my current
+            Information System studies.
+          </p>
+        </div>
+
+        <div class="timeline-grid">
+          <article class="timeline-card">
+            <span>College</span>
+            <h3>BS Information System</h3>
+            <p>
+              Studying technology, systems, documentation, databases, and digital
+              solutions.
+            </p>
+          </article>
+
+          <article class="timeline-card">
+            <span>Year Level</span>
+            <h3>3rd Year Student</h3>
+            <p>
+              Continuing to strengthen my skills through class activities and hands-on
+              practice.
+            </p>
+          </article>
+
+          <article class="timeline-card">
+            <span>Goal</span>
+            <h3>Future Technology Professional</h3>
+            <p>
+              Aiming to become responsible, confident, and capable in building useful
+              systems.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-wrap">
+          <div class="contact-card">
+            <span class="section-kicker">Contact</span>
+            <h2 id="contact-title">Let's connect.</h2>
+            <p>
+              You can reach me for school, project, or portfolio-related concerns
+              through email, phone, or GitHub.
+            </p>
+
+            <div class="contact-links">
+              <a href="mailto:mangin.aldinjr@dnsc.edu.ph">
+                <span>mangin.aldinjr@dnsc.edu.ph</span>
+                <small>Email</small>
+              </a>
+              <a href="tel:09303050544">
+                <span>0930-305-0544</span>
+                <small>Phone</small>
+              </a>
+              <a href="https://github.com/manginaldinjr/myportfolio" target="_blank" rel="noopener noreferrer">
+                <span>github.com/manginaldinjr/myportfolio</span>
+                <small>GitHub</small>
+              </a>
+              <div>
+                <span>Panabo City, Davao del Norte, Philippines</span>
+                <small>Location</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <h3>Quick Message</h3>
+            <form class="contact-form" action="mailto:mangin.aldinjr@dnsc.edu.ph" method="post" enctype="text/plain">
+              <label>
+                Your Name
+                <input type="text" name="name" placeholder="Enter your name" />
+              </label>
+              <label>
+                Your Email
+                <input type="email" name="email" placeholder="Enter your email" />
+              </label>
+              <label>
+                Message
+                <textarea name="message" rows="5" placeholder="Write your message"></textarea>
+              </label>
+              <button class="btn" type="submit">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <p>Copyright 2026 Aldin B. Mangin Jr. All rights reserved.</p>
+        <a href="#home">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = [...document.querySelectorAll(".nav-links a")];
+    const previewModal = document.querySelector(".preview-modal");
+    const previewImage = previewModal?.querySelector("img");
+    const previewTitle = previewModal?.querySelector("strong");
+    const previewClose = previewModal?.querySelector(".preview-close");
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    function setActiveLink() {
+      const scrollPosition = window.scrollY + 160;
+      let currentSection = sections[0];
+
+      sections.forEach((section) => {
+        if (section.offsetTop <= scrollPosition) {
+          currentSection = section;
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${currentSection.id}`);
+      });
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        if (navToggle) {
+          navToggle.checked = false;
+        }
+      });
+    });
+
+    const revealItems = document.querySelectorAll(
+      ".section-head, .info-panel, .content-panel, .skill-card, .project-card, .timeline-card, .contact-card"
+    );
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.16 }
+    );
+
+    revealItems.forEach((item, index) => {
+      item.classList.add("reveal");
+      item.style.transitionDelay = `${Math.min(index % 4, 3) * 80}ms`;
+      revealObserver.observe(item);
+    });
+
+    document.querySelectorAll("[data-preview-src]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!previewModal || !previewImage) {
+          return;
+        }
+
+        const title = button.dataset.previewTitle || "Featured Work Preview";
+        previewImage.src = button.dataset.previewSrc;
+        previewImage.alt = title;
+
+        if (previewTitle) {
+          previewTitle.textContent = title;
+        }
+
+        previewModal.showModal();
+      });
+    });
+
+    previewClose?.addEventListener("click", () => {
+      previewModal?.close();
+    });
+
+    previewModal?.addEventListener("click", (event) => {
+      if (event.target === previewModal) {
+        previewModal.close();
+      }
+    });
+
+    setActiveLink();
+    window.addEventListener("scroll", setActiveLink, { passive: true });
+  </script>
+</body>
+</html>
